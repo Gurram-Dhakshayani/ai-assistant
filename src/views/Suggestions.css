@@ -1,0 +1,105 @@
+.suggestions-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ai-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--surface-color);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.pulse-anim {
+  color: var(--primary-color);
+  animation: pulse-icon 2s infinite ease-in-out;
+}
+
+@keyframes pulse-icon {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 6px var(--primary-glow)); }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.suggestion-card {
+  background: linear-gradient(160deg, var(--surface-color-light) 0%, var(--surface-color) 100%);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  border: 1px solid var(--border-color);
+  opacity: 0;
+  animation: slideUp 0.4s ease-out forwards;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.suggestion-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.suggestion-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.suggestion-title {
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.suggestion-desc {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.suggestion-btn {
+  align-self: flex-start;
+  background-color: transparent;
+  color: var(--btn-color);
+  border: 1px solid var(--btn-color);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.suggestion-btn:hover, .suggestion-btn:active {
+  background-color: var(--btn-color);
+  color: #FFF;
+  box-shadow: 0 0 12px var(--btn-color);
+}
